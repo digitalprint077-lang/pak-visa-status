@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAK VISA</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=21" />
+</head>
+<body>
+  <!-- Page Loader (matches Pak Visa loading-effect-2) -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="clear-loading loading-effect-2">
+      <span></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <a href="https://visa.nadra.gov.pk/e-visa/" class="brand" aria-label="Pak Visa home">
+          <img
+            class="brand-logo"
+            src="/images/pak-visa-logo.png?v=2"
+            alt="Pak Visa"
+            width="192"
+            height="50"
+          />
+        </a>
+      </div>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <ul class="menu">
+          <li><a href="https://visa.nadra.gov.pk/e-visa/">Home</a></li>
+          <li><a href="https://visa.nadra.gov.pk/how-to-apply/">Guidelines</a></li>
+          <li><a href="https://visa.nadra.gov.pk/download/">Downloads</a></li>
+          <li><a href="https://visa.nadra.gov.pk/faqs/">FAQ</a></li>
+          <li><a href="https://visa.nadra.gov.pk/contact/">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mobile-tabs" aria-hidden="true">
+      <span class="mobile-tabs-indicator"></span>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Search view -->
+    <section id="search-view" class="card search-card">
+      <h1 class="card-title">Check Visa Status</h1>
+      <p class="search-hint">Enter your Visa Reference Number or Passport Number to view details.</p>
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label for="query">Reference / Passport Number</label>
+        <input
+          id="query"
+          name="query"
+          type="text"
+          placeholder="e.g. 88006315928 or P07175580"
+          required
+        />
+        <p id="search-error" class="form-error" hidden>No record found for that number.</p>
+        <button type="submit" class="btn-primary">Search</button>
+      </form>
+      <p class="demo-note">Admin panel: <a href="/admin/">/admin/</a></p>
+    </section>
+
+    <!-- Result view (matches screenshot layout) -->
+    <section id="result-view" class="card result-card" hidden>
+      <h1 class="card-title result-title" id="ref-heading">
+        <span class="result-title-label">Visa Reference Number -</span>
+        <span class="result-title-number" id="ref-number"></span>
+      </h1>
+      <hr class="result-divider" />
+
+      <div class="result-body">
+        <div class="result-top">
+          <div class="photo-wrap">
+            <img id="applicant-photo" src="/images/applicant.svg" alt="Applicant photograph" width="152" height="174" />
+          </div>
+          <dl class="detail-list primary-details">
+            <div class="detail-row">
+              <dt class="label-name">NAME</dt>
+              <dd id="field-name" class="value-lg"></dd>
+            </div>
+            <div class="detail-row">
+              <dt class="label-bold">Passport No</dt>
+              <dd id="field-passport" class="value-lg"></dd>
+            </div>
+            <div class="detail-row">
+              <dt class="label-bold">Passport Country</dt>
+              <dd id="field-country" class="value-lg"></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Visa Category</dt>
+              <dd id="field-category"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <dl class="detail-grid secondary-details">
+          <div class="detail-row">
+            <dt>Visa Sub Category</dt>
+            <dd id="field-subcategory"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Application Type</dt>
+            <dd id="field-apptype"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Staying Facility</dt>
+            <dd id="field-facility"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Visa Start Date</dt>
+            <dd id="field-start"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Visa End Date</dt>
+            <dd id="field-end"></dd>
+          </div>
+          <div class="detail-row">
+            <dt>Visa Duration</dt>
+            <dd id="field-duration"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="result-actions">
+        <a href="https://visa.nadra.gov.pk/e-visa/authenticate" id="back-btn" class="btn-primary btn-back">Back to Search</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>COPYRIGHT © 2015 – 2026 MINISTRY OF INTERIOR, GOVERNMENT OF PAKISTAN – V: 6.0.2</p>
+  </footer>
+
+  <script src="/js/verify-token.js?v=1"></script>
+  <script src="/js/app.js?v=23"></script>
+</body>
+</html>

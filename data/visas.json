@@ -1,0 +1,17 @@
+[
+  {
+    "id": "seed-1",
+    "referenceNumber": "88006315928",
+    "name": "Khan Anas",
+    "passportNo": "P07175580",
+    "passportCountry": "Afghanistan",
+    "visaCategory": "Tourist/Visit",
+    "visaSubCategory": "Individual (Less Then 3 Months)",
+    "applicationType": "Entry",
+    "stayingFacility": "Multiple Entry -Upto 1 Year",
+    "visaStartDate": "22 Jun 2026",
+    "visaEndDate": "21 Dec 2026",
+    "visaDuration": "60 Day(s)",
+    "photo": "/uploads/1784291073096-f9a9d0d2.jpeg"
+  }
+]

@@ -1,0 +1,7 @@
+# Optional: force index.html as directory index
+DirectoryIndex index.html index.php
+
+# Protect config if ever placed wrongly
+<Files "config.php">
+  Require all denied
+</Files>

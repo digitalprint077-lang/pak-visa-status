@@ -1,0 +1,16 @@
+{
+  "name": "pak-visa-status",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pak Visa status lookup with admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2",
+    "qrcode": "^1.5.4"
+  }
+}

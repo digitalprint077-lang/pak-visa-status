@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAK VISA</title>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css?v=17" />
+  <link rel="stylesheet" href="/css/admin.css?v=5" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://visa.nadra.gov.pk/e-visa/" class="brand" aria-label="Pak Visa home">
+        <img
+          class="brand-logo"
+          src="/images/pak-visa-logo.png?v=2"
+          alt="Pak Visa"
+          width="192"
+          height="50"
+        />
+      </a>
+      <div class="admin-header-actions">
+        <a href="/" class="admin-link">Public Search</a>
+        <button type="button" id="password-btn" class="admin-text-btn" hidden>Change Password</button>
+        <button type="button" id="logout-btn" class="admin-text-btn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Login -->
+    <section id="login-view" class="card admin-card">
+      <h1 class="card-title">Admin Login</h1>
+      <form id="login-form" class="admin-form" autocomplete="on">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required value="admin" />
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+        <p id="login-error" class="form-error" hidden></p>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboard-view" hidden>
+      <div class="admin-layout">
+        <div class="card admin-card" id="password-card" hidden>
+          <h2 class="section-title">Change Password</h2>
+          <form id="password-form" class="admin-form" autocomplete="off">
+            <label for="currentPassword">Current Password</label>
+            <input id="currentPassword" name="currentPassword" type="password" required />
+            <label for="newPassword">New Password</label>
+            <input id="newPassword" name="newPassword" type="password" minlength="6" required />
+            <label for="confirmPassword">Confirm New Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" minlength="6" required />
+            <p id="password-error" class="form-error" hidden></p>
+            <p id="password-success" class="form-success" hidden></p>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Update Password</button>
+              <button type="button" id="password-cancel-btn" class="btn-secondary">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card admin-card records-card">
+          <div class="admin-card-head">
+            <h1 class="card-title admin-title">Visa Records</h1>
+            <button type="button" id="new-btn" class="btn-primary btn-small">Add New</button>
+          </div>
+          <div id="records-empty" class="records-empty" hidden>No records yet. Add one below.</div>
+          <div class="table-wrap">
+            <table class="records-table" id="records-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>QR</th>
+                  <th>Reference</th>
+                  <th>Name</th>
+                  <th>Passport</th>
+                  <th>Category</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="records-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card admin-card">
+          <h2 class="section-title" id="form-title">Add Visa Record</h2>
+          <form id="visa-form" class="admin-form grid-form" enctype="multipart/form-data">
+            <input type="hidden" id="edit-id" />
+
+            <div class="photo-field">
+              <label for="photo">Applicant Photo</label>
+              <div class="photo-upload">
+                <img id="photo-preview" src="/images/applicant.svg" alt="Photo preview" />
+                <input id="photo" name="photo" type="file" accept="image/*" />
+              </div>
+            </div>
+
+            <label for="referenceNumber">Visa Reference Number</label>
+            <input id="referenceNumber" name="referenceNumber" required />
+
+            <div class="qr-panel" id="qr-panel">
+              <label>Result Card Link &amp; QR Code</label>
+              <p class="qr-hint">Scan or share this link to open the public result card.</p>
+              <div class="qr-link-row">
+                <input id="result-link" type="text" readonly placeholder="Enter a reference number to generate link" />
+                <button type="button" id="copy-link-btn" class="btn-secondary btn-small">Copy Link</button>
+                <a id="open-link-btn" class="btn-secondary btn-small" href="#" target="_blank" rel="noopener">Open</a>
+              </div>
+              <div class="qr-box">
+                <img id="qr-image" class="qr-image" src="" alt="Result card QR code" width="180" height="180" hidden />
+                <div id="qr-placeholder" class="qr-placeholder">QR appears after you enter a reference number</div>
+                <button type="button" id="download-qr-btn" class="btn-secondary btn-small">Download QR</button>
+              </div>
+            </div>
+
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+
+            <label for="passportNo">Passport No</label>
+            <input id="passportNo" name="passportNo" required />
+
+            <label for="passportCountry">Passport Country</label>
+            <input id="passportCountry" name="passportCountry" required />
+
+            <label for="visaCategory">Visa Category</label>
+            <input id="visaCategory" name="visaCategory" required />
+
+            <label for="visaSubCategory">Visa Sub Category</label>
+            <input id="visaSubCategory" name="visaSubCategory" required />
+
+            <label for="applicationType">Application Type</label>
+            <input id="applicationType" name="applicationType" required />
+
+            <label for="stayingFacility">Staying Facility</label>
+            <input id="stayingFacility" name="stayingFacility" required />
+
+            <label for="visaStartDate">Visa Start Date</label>
+            <input id="visaStartDate" name="visaStartDate" placeholder="22 Jun 2026" required />
+
+            <label for="visaEndDate">Visa End Date</label>
+            <input id="visaEndDate" name="visaEndDate" placeholder="21 Dec 2026" required />
+
+            <label for="visaDuration">Visa Duration</label>
+            <input id="visaDuration" name="visaDuration" placeholder="60 Day(s)" required />
+
+            <p id="form-error" class="form-error" hidden></p>
+            <p id="form-success" class="form-success" hidden></p>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="save-btn">Save Record</button>
+              <button type="button" class="btn-secondary" id="cancel-btn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live preview matching public result card -->
+        <div class="card result-card preview-card">
+          <h2 class="section-title">Live Preview</h2>
+          <h1 class="card-title" id="preview-heading">Visa Reference Number –</h1>
+          <div class="result-body">
+            <div class="result-top">
+              <div class="photo-wrap">
+                <img id="preview-photo" src="/images/applicant.svg" alt="Preview photograph" width="140" height="160" />
+              </div>
+              <dl class="detail-list primary-details">
+                <div class="detail-row"><dt>Name</dt><dd id="preview-name">—</dd></div>
+                <div class="detail-row"><dt>Passport No</dt><dd id="preview-passport">—</dd></div>
+                <div class="detail-row"><dt>Passport Country</dt><dd id="preview-country">—</dd></div>
+                <div class="detail-row"><dt>Visa Category</dt><dd id="preview-category">—</dd></div>
+              </dl>
+            </div>
+            <dl class="detail-grid secondary-details">
+              <div class="detail-row"><dt>Visa Sub Category</dt><dd id="preview-subcategory">—</dd></div>
+              <div class="detail-row"><dt>Application Type</dt><dd id="preview-apptype">—</dd></div>
+              <div class="detail-row"><dt>Staying Facility</dt><dd id="preview-facility">—</dd></div>
+              <div class="detail-row"><dt>Visa Start Date</dt><dd id="preview-start">—</dd></div>
+              <div class="detail-row"><dt>Visa End Date</dt><dd id="preview-end">—</dd></div>
+              <div class="detail-row"><dt>Visa Duration</dt><dd id="preview-duration">—</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>COPYRIGHT © 2015 – 2026 MINISTRY OF INTERIOR, GOVERNMENT OF PAKISTAN – V: 6.0.2</p>
+  </footer>
+
+  <script src="/js/verify-token.js?v=1"></script>
+  <script src="/js/admin.js?v=12"></script>
+</body>
+</html>
