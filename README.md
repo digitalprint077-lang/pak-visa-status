@@ -26,6 +26,14 @@ Keep the terminal open while using the app.
 
 Change the default admin password from the admin panel after first login.
 
+## Netlify hosting
+
+Deploy to Netlify with serverless API + persistent storage. See [DEPLOY-NETLIFY.md](DEPLOY-NETLIFY.md).
+
+1. Import repo in Netlify
+2. Deploy (uses `netlify.toml` automatically)
+3. Open `https://YOUR-SITE.netlify.app/admin/`
+
 ## Live PHP hosting
 
 Also works on HTML + PHP shared hosting. See [DEPLOY-PHP.md](DEPLOY-PHP.md).

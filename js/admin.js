@@ -1,10 +1,11 @@
 (function () {
   const TOKEN_KEY = "pakvisa_admin_token";
 
-  // Node (:3000) uses /api/... — PHP hosting uses /api/....php
-  const USE_PHP = !/:(3000|5173)$/.test(location.host);
+  // Node (:3000), Netlify (/api/...), or PHP hosting (/api/....php)
   function apiPath(nodePath, phpPath) {
-    return USE_PHP ? phpPath : nodePath;
+    if (window.PakVisaApi) return window.PakVisaApi.apiPath(nodePath, phpPath);
+    const usePhp = !/:(3000|5173)$/.test(location.host);
+    return usePhp ? phpPath : nodePath;
   }
 
   const ENDPOINTS = {
@@ -105,7 +106,9 @@
       const err = new Error(
         data.error ||
           (res.status === 404
-            ? "API not found. Restart the server (npm start) and try again."
+            ? window.PakVisaApi && window.PakVisaApi.mode() === "netlify"
+              ? "API not found. Redeploy on Netlify and check Functions are enabled."
+              : "API not found. Restart the server (npm start) and try again."
             : "Request failed (" + res.status + ")")
       );
       err.status = res.status;

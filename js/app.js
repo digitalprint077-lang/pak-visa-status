@@ -17,10 +17,12 @@
     });
   }
 
-  // Node local (:3000) vs PHP hosting
-  const visaApi = /:(3000|5173)$/.test(location.host)
-    ? "/api/visa?q="
-    : "/api/visa.php?q=";
+  // Node local (:3000), Netlify, or PHP hosting
+  const visaApi = window.PakVisaApi
+    ? window.PakVisaApi.visaLookup()
+    : /:(3000|5173)$/.test(location.host)
+      ? "/api/visa?q="
+      : "/api/visa.php?q=";
 
   const fields = {
     heading: document.getElementById("ref-heading"),
