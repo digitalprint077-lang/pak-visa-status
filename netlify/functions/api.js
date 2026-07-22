@@ -1,5 +1,6 @@
 const crypto = require("crypto");
 const QRCode = require("qrcode");
+const { connectLambda } = require("@netlify/blobs");
 const { parseMultipart } = require("../lib/multipart");
 const storage = require("../lib/storage");
 
@@ -129,6 +130,8 @@ async function updateVisaRecord(id, body, file) {
 }
 
 exports.handler = async (event) => {
+  connectLambda(event);
+
   try {
     const method = event.httpMethod;
     const path = event.path || "";

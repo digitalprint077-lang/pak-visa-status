@@ -6,7 +6,7 @@ const seedAdmin = require("../../data/admin.json");
 const STORE_NAME = "pakvisa";
 
 function getBlobStore() {
-  return getStore({ name: STORE_NAME, consistency: "strong" });
+  return getStore(STORE_NAME);
 }
 
 function hashPassword(password) {
