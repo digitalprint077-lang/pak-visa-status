@@ -14,6 +14,11 @@
       : !/:(3000|5173)$/.test(location.host);
   }
 
+  function useMultipartPostApi() {
+    if (usePhpApi()) return true;
+    return window.PakVisaApi && window.PakVisaApi.mode() === "netlify";
+  }
+
   const ENDPOINTS = {
     login: apiPath("/api/admin/login", "/api/admin/login.php"),
     logout: apiPath("/api/admin/logout", "/api/admin/logout.php"),
@@ -438,7 +443,7 @@
 
     const id = editId.value;
     try {
-      if (usePhpApi()) {
+      if (useMultipartPostApi()) {
         if (id) {
           fd.append("id", id);
           fd.append("action", "update");
@@ -475,7 +480,7 @@
     if (del) {
       if (!confirm("Delete this visa record?")) return;
       try {
-        if (usePhpApi()) {
+        if (useMultipartPostApi()) {
           const fd = new FormData();
           fd.append("action", "delete");
           fd.append("id", del);

@@ -66,30 +66,55 @@ async function writeTokens(tokens) {
   await writeJson("tokens.json", tokens);
 }
 
-async function createToken() {
-  const token = crypto.randomBytes(24).toString("hex");
-  const tokens = await readTokens();
-  tokens[token] = Date.now() + 12 * 60 * 60 * 1000;
-  await writeTokens(tokens);
-  return token;
+function tokenSecret() {
+  return (
+    process.env.ADMIN_TOKEN_SECRET ||
+    process.env.ADMIN_PASS ||
+    process.env.NETLIFY_AUTH_TOKEN ||
+    "pakvisa-netlify-secret"
+  );
 }
 
-async function revokeToken(token) {
-  const tokens = await readTokens();
-  delete tokens[token];
-  await writeTokens(tokens);
+function createSignedToken() {
+  const payload = {
+    exp: Date.now() + 12 * 60 * 60 * 1000,
+    n: crypto.randomBytes(8).toString("hex"),
+  };
+  const data = Buffer.from(JSON.stringify(payload)).toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", tokenSecret())
+    .update(data)
+    .digest("base64url");
+  return `${data}.${sig}`;
+}
+
+function verifySignedToken(token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 2) return false;
+  const [data, sig] = parts;
+  const expected = crypto
+    .createHmac("sha256", tokenSecret())
+    .update(data)
+    .digest("base64url");
+  if (sig !== expected) return false;
+  try {
+    const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+    return payload.exp > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+async function createToken() {
+  return createSignedToken();
+}
+
+async function revokeToken(_token) {
+  // Stateless tokens expire client-side; logout clears local storage.
 }
 
 async function isValidToken(token) {
-  if (!token) return false;
-  const tokens = await readTokens();
-  const expires = tokens[token];
-  if (!expires || Date.now() > expires) {
-    delete tokens[token];
-    await writeTokens(tokens);
-    return false;
-  }
-  return true;
+  return verifySignedToken(token);
 }
 
 async function savePhoto(filename, buffer, contentType) {

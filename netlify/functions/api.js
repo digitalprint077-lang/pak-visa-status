@@ -129,12 +129,43 @@ async function updateVisaRecord(id, body, file) {
   return { record: updated, status: 200 };
 }
 
+function getRequestPath(event) {
+  if (event.rawUrl) {
+    try {
+      return new URL(event.rawUrl).pathname;
+    } catch {
+      /* ignore */
+    }
+  }
+
+  const path = event.path || "";
+  if (path.startsWith("/api/") || path.startsWith("/uploads/")) {
+    return path;
+  }
+
+  const forwarded =
+    event.headers["x-forwarded-uri"] ||
+    event.headers["x-netlify-uri"] ||
+    event.headers["x-original-uri"];
+  if (forwarded) {
+    try {
+      return forwarded.startsWith("http")
+        ? new URL(forwarded).pathname
+        : String(forwarded).split("?")[0];
+    } catch {
+      /* ignore */
+    }
+  }
+
+  return path;
+}
+
 exports.handler = async (event) => {
   connectLambda(event);
 
   try {
     const method = event.httpMethod;
-    const path = event.path || "";
+    const path = getRequestPath(event);
     const query = event.queryStringParameters || {};
 
     if (method === "GET" && path.startsWith("/uploads/")) {
