@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "postinstall": "node -e \"console.log('Run npm start, then open http://localhost:3000/admin/')\""
   },
   "dependencies": {
     "express": "^4.21.2",
