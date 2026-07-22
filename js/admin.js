@@ -8,6 +8,12 @@
     return usePhp ? phpPath : nodePath;
   }
 
+  function usePhpApi() {
+    return window.PakVisaApi
+      ? window.PakVisaApi.usePhpApi()
+      : !/:(3000|5173)$/.test(location.host);
+  }
+
   const ENDPOINTS = {
     login: apiPath("/api/admin/login", "/api/admin/login.php"),
     logout: apiPath("/api/admin/logout", "/api/admin/logout.php"),
@@ -432,7 +438,7 @@
 
     const id = editId.value;
     try {
-      if (USE_PHP) {
+      if (usePhpApi()) {
         if (id) {
           fd.append("id", id);
           fd.append("action", "update");
@@ -469,7 +475,7 @@
     if (del) {
       if (!confirm("Delete this visa record?")) return;
       try {
-        if (USE_PHP) {
+        if (usePhpApi()) {
           const fd = new FormData();
           fd.append("action", "delete");
           fd.append("id", del);
