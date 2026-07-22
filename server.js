@@ -127,7 +127,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/uploads", express.static(UPLOAD_DIR));
 
-app.get("/e-visa/verifyD.php", (_req, res) => {
+app.get(["/e-visa/verifyD", "/e-visa/verifyD.php"], (_req, res) => {
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
   res.sendFile(path.join(ROOT, "index.html"));
 });

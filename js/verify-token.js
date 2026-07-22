@@ -23,10 +23,19 @@
     }
   }
 
+  function isPhpHosting() {
+    const meta = document.querySelector('meta[name="pakvisa-hosting"]');
+    if (meta && meta.content === "php") return true;
+    if (meta && meta.content === "netlify") return false;
+    if (window.PakVisaApi) return window.PakVisaApi.usePhpApi();
+    return !/:(3000|5173)$/.test(location.host);
+  }
+
   function verifyCardPath(ref) {
     const token = encodeVerifyToken(ref);
     if (!token) return "";
-    return "/e-visa/verifyD.php?t=" + encodeURIComponent(token);
+    const base = isPhpHosting() ? "/e-visa/verifyD.php" : "/e-visa/verifyD";
+    return base + "?t=" + encodeURIComponent(token);
   }
 
   function verifyCardUrl(ref) {

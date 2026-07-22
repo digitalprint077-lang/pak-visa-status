@@ -18,6 +18,13 @@
   status = 200
 
 [[redirects]]
+  from = "/e-visa/verifyD"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/e-visa/verifyD.php"
   to = "/index.html"
   status = 200
+  force = true
